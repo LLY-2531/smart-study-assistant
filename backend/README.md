@@ -191,7 +191,13 @@ mvn spring-boot:run
 npm install && npm run dev
 ```
 
-`application.yml` 需要改两处：数据库密码、`ai.api-key`（也可用环境变量 `DEEPSEEK_API_KEY`）。
+`application.yml` 不入库（含数据库密码与 AI 密钥），先复制模板：
+
+```bash
+cp src/main/resources/application.yml.example src/main/resources/application.yml
+```
+
+然后改两处：数据库密码、`ai.api-key`（也可用环境变量 `DEEPSEEK_API_KEY`）。
 
 前端代理 `/api` → `http://localhost:8085`，页面路径：
 

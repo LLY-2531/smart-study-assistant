@@ -141,7 +141,14 @@ mysql -uroot -p se < sql/study_diary.sql
 
 ### 2. 后端
 
-修改 `backend/src/main/resources/application.yml`：
+配置文件不入库（里面有数据库密码和 API Key），从模板复制一份：
+
+```bash
+cd backend
+cp src/main/resources/application.yml.example src/main/resources/application.yml
+```
+
+然后改 `application.yml`：
 
 ```yaml
 server:
@@ -155,7 +162,6 @@ ai:
 ```
 
 ```bash
-cd backend
 mvn spring-boot:run        # http://localhost:8085
 ```
 
