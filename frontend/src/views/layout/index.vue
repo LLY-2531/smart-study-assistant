@@ -120,16 +120,27 @@ const logout = () => {
 </template>
 
 <style scoped>
+.common-layout {
+  min-height: 100vh;
+  background: transparent;
+}
+
 .header {
-  background-image: linear-gradient(to right, #00547d, #007fa4, #00aaa0, #00d072, #a8eb12);
+  background: linear-gradient(100deg, rgba(75, 63, 168, 0.95) 0%, rgba(107, 79, 216, 0.93) 32%,
+      rgba(162, 79, 216, 0.92) 64%, rgba(224, 86, 166, 0.92) 100%);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 6px 20px rgba(40, 20, 90, 0.24);
 }
 
 .title {
   color: white;
-  font-size: 40px;
+  font-size: 34px;
   font-family: 楷体;
   line-height: 60px;
   font-weight: bolder;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 8px rgba(20, 10, 50, 0.35);
 }
 
 .right_tool{
@@ -142,9 +153,45 @@ a {
   text-decoration: none;
 }
 
+a:hover {
+  color: #ffe9fb;
+}
+
 .aside {
-  width: 220px;
-  border-right: 1px solid #ccc;
-  height: 730px;
+  height: calc(100vh - 74px);
+  margin: 14px 0 0 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 28px rgba(60, 40, 120, 0.14);
+  overflow: hidden;
+}
+
+.aside :deep(.el-menu) {
+  border-right: none;
+  background: transparent;
+}
+
+.aside :deep(.el-menu-item),
+.aside :deep(.el-sub-menu__title) {
+  margin: 2px 8px;
+  border-radius: 8px;
+}
+
+.aside :deep(.el-menu-item.is-active) {
+  background: linear-gradient(100deg, rgba(124, 108, 255, 0.16), rgba(240, 106, 193, 0.14));
+  color: #5b45c9;
+  font-weight: 600;
+}
+
+:deep(.el-main) {
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(7px);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 10px 28px rgba(60, 40, 120, 0.18);
+  margin: 14px;
 }
 </style>

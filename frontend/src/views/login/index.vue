@@ -67,19 +67,35 @@ const toRegister = () => {
   padding: 8% 10%;
   min-height: 100vh;
   box-sizing: border-box;
-  background-image: url('../../assets/bg1.jpg');
+  background-image: url('../../assets/bg-gradient.jpg');
+  background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
+  background-attachment: fixed;
 }
 
 .login-form {
+  position: relative;
+  overflow: hidden;
   max-width: 400px;
   padding: 30px;
   margin: 0 auto;
-  border: 1px solid #e0e0e0;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-  background-color: white;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(30, 14, 70, 0.45);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.97), rgba(248, 248, 255, 0.95)) padding-box,
+    linear-gradient(135deg, #7c6cff 0%, #a06cff 35%, #f06ac1 70%, #6ec6ff 100%) border-box;
+  backdrop-filter: blur(6px);
+}
+
+.login-form::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #6a5cff 0%, #b45cff 32%, #ff6ac1 66%, #56c8ff 100%);
 }
 
 .title {

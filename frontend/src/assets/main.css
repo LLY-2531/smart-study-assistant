@@ -1,3 +1,96 @@
 * {
   margin: 0px;
+  box-sizing: border-box;
+}
+
+/* ===== 全站背景：蓝紫渐变色块图（fixed 铺满，滚动时不跟随） ===== */
+body {
+  background-image: url('./bg-gradient.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+  color: #1f2b4d;
+}
+
+/* ===== 卡片：渐变描边 + 顶部彩条 + 柔和投影 ===== */
+.el-card {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid transparent !important;
+  border-radius: 14px !important;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.93), rgba(247, 245, 255, 0.9)) padding-box,
+    linear-gradient(135deg, #6a5cff 0%, #b45cff 30%, #ff6ac1 62%, #56c8ff 100%) border-box !important;
+  box-shadow: 0 12px 30px rgba(80, 50, 160, 0.16) !important;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.el-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #6a5cff 0%, #b45cff 32%, #ff6ac1 66%, #56c8ff 100%);
+  z-index: 2;
+}
+
+.el-card:hover {
+  box-shadow: 0 18px 38px rgba(80, 50, 160, 0.22) !important;
+  transform: translateY(-2px);
+}
+
+.el-card__header {
+  border-bottom: 1px solid rgba(160, 108, 255, 0.2) !important;
+  padding-top: 16px !important;
+}
+
+/* ===== 表格：圆角 + 浅紫描边 + 投影，和卡片同语言 ===== */
+.el-table {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(150, 110, 255, 0.25);
+  box-shadow: 0 8px 22px rgba(70, 50, 140, 0.1);
+}
+
+.el-table::before,
+.el-table--group::after,
+.el-table--border::after {
+  display: none !important;
+}
+
+/* ===== 页面标题：白字 + 投影，压在彩色背景上依然清晰 ===== */
+h1 {
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(40, 20, 90, 0.45);
+  font-size: 26px;
+  margin-bottom: 14px;
+  letter-spacing: 0.5px;
+}
+
+/* ===== 表格：表头浅紫底，和边框主题呼应 ===== */
+.el-table th.el-table__cell {
+  background: rgba(124, 108, 255, 0.07) !important;
+  color: #3b3563;
+}
+
+/* ===== 输入框聚焦色跟随主题 ===== */
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px #8b7bff inset !important;
+}
+
+/* ===== 滚动条 ===== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #a06cff, #6ec6ff);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.35);
 }
