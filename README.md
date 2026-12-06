@@ -237,21 +237,23 @@ npm run dev                # http://localhost:5173
 
 ## 界面预览
 
+> 截图存放在 `docs/images/` 目录，如果页面里加载较慢或显示不出来，直接打开该目录查看原图即可。
+
 | 登录 | 首页 |
 |---|---|
-| ![login](docs/images/login.png) | ![home](docs/images/home.png) |
+| ![login](docs/images/login.jpg) | ![home](docs/images/home.jpg) |
 
 | AI 答疑 | 学习日记 |
 |---|---|
-| ![ai-chat](docs/images/ai-chat.png) | ![diary](docs/images/diary.png) |
+| ![ai-chat](docs/images/ai-chat.jpg) | ![diary](docs/images/diary.jpg) |
 
 | 任务管理 | 学员信息统计 |
 |---|---|
-| ![tasks](docs/images/tasks.png) | ![report](docs/images/report.png) |
+| ![tasks](docs/images/tasks.jpg) | ![report](docs/images/report.jpg) |
 
 | 学员管理（含学习任务） | 个人中心 |
 |---|---|
-| ![admin-emp](docs/images/admin-emp.png) | ![profile](docs/images/profile.png) |
+| ![admin-emp](docs/images/admin-emp.jpg) | ![profile](docs/images/profile.jpg) |
 
 ---
 
