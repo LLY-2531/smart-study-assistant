@@ -141,6 +141,8 @@ mysql -uroot -p se < sql/study_diary.sql
 
 ### 2. 后端
 
+> ⚠️ **本仓库不包含任何密钥。** 数据库密码、AI API Key 都在 `application.yml` 里，该文件不随仓库分发，必须自己填；只想看界面不接 AI 的话，`ai.enabled` 设为 `false` 即可。
+
 配置文件不入库（里面有数据库密码和 API Key），从模板复制一份：
 
 ```bash
@@ -157,13 +159,17 @@ spring:
   datasource:
     password: 你的数据库密码
 ai:
-  api-key: 你的智谱 API Key      # 也可以不写，用环境变量 DEEPSEEK_API_KEY
+  # 填你自己的智谱 Key（https://open.bigmodel.cn 注册后获取）
+  # 推荐用环境变量，不要把 Key 提交进仓库：export DEEPSEEK_API_KEY=xxx
+  api-key: ${DEEPSEEK_API_KEY:}
   model: glm-4-flash
 ```
 
 ```bash
 mvn spring-boot:run        # http://localhost:8085
 ```
+
+配好 Key 后可以访问 `GET /ai/status` 确认接入状态（只返回模型名，不返回密钥）。
 
 ### 3. 前端
 

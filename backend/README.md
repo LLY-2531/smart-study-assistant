@@ -98,28 +98,34 @@
 | GET | `/user/colleges` | 学院下拉（普通用户可访问，避免走管理员接口） |
 | PUT | `/user/password` | 修改密码 `{oldPassword, newPassword}` |
 
-## AI 配置（密钥只在后端）
+## AI 配置（密钥只在你本地，仓库不含任何 Key）
 
-打开 `src/main/resources/application.yml`，把密钥粘进 `api-key` 引号里，重启后端即生效：
+配置文件不随仓库分发，从模板复制一份再填**你自己的**密钥（去 [智谱开放平台](https://open.bigmodel.cn) 申请，仓库里没有任何可用 Key）：
+
+```bash
+cp src/main/resources/application.yml.example src/main/resources/application.yml
+```
 
 ```yaml
 ai:
   enabled: true
-  base-url: https://api.deepseek.com/v1
-  model: deepseek-chat
-  api-key: ""        # ← 把 sk-xxxxxxxx 粘在这里
+  base-url: https://open.bigmodel.cn/api/paas/v4
+  model: glm-4-flash
+  # 推荐用环境变量，避免把 Key 写进文件后误提交：export DEEPSEEK_API_KEY=xxx
+  api-key: ${DEEPSEEK_API_KEY:}
   timeout: 90000
 ```
 
-换厂商只改 `base-url` + `model`，任何 OpenAI 兼容接口都行；也可以改成读环境变量 `api-key: ${DEEPSEEK_API_KEY:}`。
+换厂商只改 `base-url` + `model`，任何 OpenAI 兼容接口都行。
 
 **密钥安全边界**
 
-- 密钥只被后端的 `AiProperties` 读取，所有 AI 接口都不返回密钥；`/ai/status` 只返回 `keyConfigured` 布尔值
-- 前端只调后端自己的接口，浏览器里拿不到密钥；打包到前端的代码里也没有密钥
-- 启动日志只打印脱敏预览（`sk-****a1b2`），不打印完整密钥
-- `api-key` 为空、长度过短或仍是示例占位符时，自动判定为未配置并降级到本地规则生成，避免"以为接通了其实没有"
-- `.gitignore` 已忽略 `application-local.yml` 与 `target/`，把密钥写进主 yml 时请注意不要提交到公开仓库
+- 密钥只被后端的 `AiProperties` 读取，所有 AI 接口都不返回密钥；`/ai/status` 只返回 `available` 和模型名
+- 前端只调后端自己的接口，浏览器里拿不到密钥；打包产物里也没有密钥
+- 启动日志只打印脱敏预览，不打印完整密钥
+- `application.yml` 已在 `.gitignore` 里，仓库只提交 `application.yml.example`（占位符），历史提交中也没有真实 Key
+
+配好后访问 `GET /ai/status`，返回 `available: true` 说明接入成功。
 
 默认**只用大模型**：未配置密钥或调用失败时接口返回「AI 服务暂时不可用，请稍后再试」，不会用规则答案充数。如需兜底，把 `ai.fallback-enabled` 设为 `true` 才会启用 `LocalStudyAgent` / `LocalChatAgent`。
 

@@ -56,7 +56,7 @@ ai:
   #       智谱的 https://open.bigmodel.cn/api/anthropic 是 Anthropic 协议端点，不能用
   base-url: https://open.bigmodel.cn/api/paas/v4
   model: glm-4-flash
-  # ↓↓↓ 把你的密钥粘到下面引号里，保存后重启后端
-  # 想用环境变量也可以改成：api-key: ${DEEPSEEK_API_KEY:}
-  api-key: "你的智谱APIKey（或留空用环境变量 DEEPSEEK_API_KEY）"
+  # ↓↓↓ 必填：换成你自己的密钥，仓库里不提供任何 Key
+  #     不想写进文件就用环境变量：api-key: ${DEEPSEEK_API_KEY:}
+  api-key: "${DEEPSEEK_API_KEY:请填入你自己的智谱APIKey}"
   timeout: 90000
