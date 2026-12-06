@@ -1,0 +1,11 @@
+target/
+upload/
+*.log
+
+# IDE
+.idea/
+*.iml
+
+# 本地配置（可能含密钥），不要提交
+application-local.yml
+application-local.yaml

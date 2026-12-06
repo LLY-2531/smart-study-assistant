@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartedcation.study.mapper.StudyTaskMapper">
+
+    <!-- 条件分页查询：user_id 恒定为当前登录用户，保证数据隔离 -->
+    <select id="list" resultType="com.smartedcation.study.pojo.StudyTask">
+        SELECT *
+        FROM study_task
+        <where>
+            user_id = #{userId}
+            <if test="q.date != null">
+                AND task_date = #{q.date}
+            </if>
+            <if test="q.status != null">
+                AND status = #{q.status}
+            </if>
+            <if test="q.category != null and q.category != ''">
+                AND category = #{q.category}
+            </if>
+            <if test="q.keyword != null and q.keyword != ''">
+                AND (title LIKE CONCAT('%', #{q.keyword}, '%') OR description LIKE CONCAT('%', #{q.keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY task_date DESC,
+            status ASC,
+            id DESC
+    </select>
+
+    <!-- 动态更新，where 带 user_id 防止越权 -->
+    <update id="update">
+        UPDATE study_task
+        <set>
+            <if test="title != null and title != ''">
+                title = #{title},
+            </if>
+            <if test="description != null">
+                description = #{description},
+            </if>
+            <if test="taskDate != null">
+                task_date = #{taskDate},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="category != null">
+                category = #{category},
+            </if>
+            <if test="planHours != null">
+                plan_hours = #{planHours},
+            </if>
+            <if test="deadline != null">
+                deadline = #{deadline},
+            </if>
+                updated_at = now()
+        </set>
+        WHERE id = #{id}
+            AND user_id = #{userId}
+    </update>
+
+    <!-- 批量新增（AI 规划一键导入） -->
+    <insert id="insertBatch">
+        INSERT INTO study_task(user_id, title, description, task_date, status, category, plan_hours, deadline, source, created_at, updated_at)
+        VALUES
+        <foreach collection="list" item="t" separator=",">
+            (#{t.userId}, #{t.title}, #{t.description}, #{t.taskDate}, COALESCE(#{t.status}, 0), #{t.category}, #{t.planHours}, #{t.deadline},
+                COALESCE(#{t.source}, 1), now(), now())
+        </foreach>
+    </insert>
+
+    <!-- 批量删除（限定当前用户） -->
+    <delete id="deleteBatch">
+        DELETE FROM study_task
+        WHERE user_id = #{userId}
+            AND id IN
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>
